@@ -2358,22 +2358,30 @@ version(/+$DIDE_REGION+/all) {
 						
 						Idx verbIdx = get(mixin(舉!((SysVerb),q{instance_of}))); 
 						
+						enum MustHaveUniqueEntityName = false; 
+						
 						version(/+$DIDE_REGION Search for existing instance+/all)
 						{
 							Idx idx; 
 							if(sourceIdx && verbIdx)
 							{
-								idx = findAssociationsBySourceVerb(sourceIdx, verbIdx).frontOr(0); 
-								//Opt: Reuse the known position from the this `find` in the `access` later. 
-								enforce(
-									explore(idx).target.idx==eTypeIdx,
-									i"Entity $(sourceStr.quoted) already exists with different type. ".text
-								); 
+								const indices = findAssociationsBySourceVerb(sourceIdx, verbIdx); 
+								if(MustHaveUniqueEntityName)
+								{
+									idx = findAssociationsBySourceVerb(sourceIdx, verbIdx).frontOr(0); 
+									enforce(
+										explore(idx).target.idx==eTypeIdx,
+										i"Entity $(sourceStr.quoted) already exists with different type. ".text
+									); 
+								}
+								else
+								{ idx = findAssociation(sourceIdx, verbIdx, eTypeIdx); }
 							}
 						}
 						
-						if(!idx) {
-							version(/+$DIDE_REGION Create new instance with item and verb+/all)
+						version(/+$DIDE_REGION Create new instance with item and verb+/all)
+						{
+							if(!idx)
 							{
 								if(!sourceIdx) sourceIdx = access(sourceStr); 
 								if(!verbIdx) verbIdx = access(mixin(舉!((SysVerb),q{instance_of}))); 
@@ -2383,7 +2391,7 @@ version(/+$DIDE_REGION+/all) {
 							}
 						}
 						
-						static if((常!(bool)(0)))
+						static if((常!(bool)(1)))
 						print(
 							"\33\13", explore(idx), explore(idx).source, 
 							explore(idx).verb, explore(idx).target.sourceOrThis, "\33\7"
@@ -2403,8 +2411,11 @@ version(/+$DIDE_REGION+/all) {
 						{
 							if(const nameIdx = name_)
 							if(const verbIdx = get(mixin(舉!((SysVerb),q{instance_of}))))
-							return findAssociationsBySourceVerb(nameIdx, verbIdx).frontOr(0)
-							/+Todo: what's when there are multiple instances with the same name?+/; 
+							{
+								auto indices = findAssociationsBySourceVerb(nameIdx, verbIdx); 
+								enforce(indices.length<=1, i"There are multiple indices for $(name_) $(indices)".text); 
+								if(indices.length==1) return indices[0]; 
+							}
 						}
 						else
 						{
@@ -2534,7 +2545,6 @@ version(/+$DIDE_REGION+/all) {
 						
 						return attrIdx; 
 					} 
-					
 					void processDataAssociation(bool canCreate)
 						(in AMToken sourceToken, in AMToken verbToken, in AMToken targetToken)
 					{
@@ -2553,7 +2563,7 @@ version(/+$DIDE_REGION+/all) {
 								with(SysVerb)
 								switch(sysVerb)
 								{
-									case modified_to: 	{ idx = modifyAttributeTarget(sourceIdx, targetToken); }	break; 
+									case modified_to: 	idx = modifyAttributeTarget(sourceIdx, targetToken); 	break; 
 									default: 	enforce(0, i"Invalid verb usage: $(sysVerb)".text); 
 								}
 							}
