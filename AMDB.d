@@ -2343,9 +2343,9 @@ version(/+$DIDE_REGION+/all) {
 			} 
 			class DataManager
 			{
-				void opCall(string src)
-				{ sentenceStack.reset; processAMSentences(src, allSysVerbNames, &accessDataAssociation); }  void opIndex(string src)
-				{ sentenceStack.reset; processAMSentences(src, allSysVerbNames, &getDataAssociation); } 
+				Idx opCall(string src)
+				{ sentenceStack.reset; processAMSentences(src, allSysVerbNames, &accessDataAssociation); return sentenceStack.last; }  Idx opIndex(string src)
+				{ sentenceStack.reset; processAMSentences(src, allSysVerbNames, &getDataAssociation); return sentenceStack.last; } 
 				
 				protected
 				{
@@ -2391,7 +2391,7 @@ version(/+$DIDE_REGION+/all) {
 							}
 						}
 						
-						static if((常!(bool)(1)))
+						static if((常!(bool)(0)))
 						print(
 							"\33\13", explore(idx), explore(idx).source, 
 							explore(idx).verb, explore(idx).target.sourceOrThis, "\33\7"
@@ -2454,6 +2454,11 @@ version(/+$DIDE_REGION+/all) {
 					=> get(verbStr).enforce(i"Unknown verb: [$(verbStr)]".text); 
 					Idx accessTarget(in Idx aTypeIdx, in AMToken targetToken)
 					{
+						//Todo: Make external parameter imports better! Like proper parameter binding.
+						//Accept literal Idx. (#123)
+						if(targetToken.type==TT.expr 	&& targetToken.src.startsWith("(#"))
+						return targetToken.src[2..$-1].to!Idx; 
+						
 						const targetStr = evalStr(targetToken); 
 						auto aType = explore(aTypeIdx); enforce(aType.isAType); 
 						if(aType.target.isEType)	{ return expectEntityIdx(targetToken); }
@@ -2467,7 +2472,7 @@ version(/+$DIDE_REGION+/all) {
 					=> accessAttribute(expectEntityIdx(sourceToken), verbStr, targetToken); 
 					Idx accessAttribute(in Idx sourceIdx, in string verbStr, in AMToken targetToken)
 					{
-						static if((常!(bool)(1))) print("...ATTRIBUTE", sourceIdx, verbStr, targetToken); 
+						static if((常!(bool)(0))) print("...ATTRIBUTE", sourceIdx, verbStr, targetToken); 
 						
 						Idx idx; 
 						if(const aTypeIdx = expectATypeIdxOfEntityOrAttribute(sourceIdx, expectVerbIdx(verbStr)))
@@ -2512,7 +2517,7 @@ version(/+$DIDE_REGION+/all) {
 					
 					Idx modifyAttributeTarget(in Idx attrIdx, in AMToken targetToken)
 					{
-						static if((常!(bool)(1))) print("...ATTRIBUTE MODIFY TO", attrIdx, targetToken); 
+						static if((常!(bool)(0))) print("...ATTRIBUTE MODIFY TO", attrIdx, targetToken); 
 						
 						auto attr = explore(attrIdx); 
 						enforce(attr.isAttribute, i"Attribute expected, not [$(attr)]".text); 
