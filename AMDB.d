@@ -1297,7 +1297,7 @@ version(/+$DIDE_REGION+/all) {
 			
 			version(/+$DIDE_REGION SysTypes+/all)
 			{
-				enum SysType {
+				public enum SysType {
 					Entity, //must be the first, handled differently
 					
 					/+
@@ -1728,6 +1728,9 @@ version(/+$DIDE_REGION+/all) {
 			
 			Idx get(SysVerb verb)
 			=> indices.sysVerbs.get(verb, Idx.init); 
+			
+			Idx get(SysType type)
+			=> indices.sysTypes.get(type, Idx.init); 
 			
 			Idx access(in Idx sourceIdx, in Idx verbIdx, in Idx targetIdx)
 			{
