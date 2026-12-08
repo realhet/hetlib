@@ -259,7 +259,11 @@ version(/+$DIDE_REGION+/all) {
 					case TCA24: if(s.length < 10) return Association.init; 
 					{
 						const ulong w0 = *(cast(const ulong*)(p + 1)); 
-						const uint  w1 = *(cast(const ushort*)(p + 9)); 
+						const uint  w1 = p[9] 
+							/+
+							261208: buffer overrun bug fixed.
+								It was: /+Code: *(cast(const ushort*)(p + 9))+/
+						+/; 
 						return Association(
 							(cast(uint)( w0 & 0x00FFFFFF)),
 							(cast(uint)((w0 >> 24) & 0x00FFFFFF)),
@@ -989,15 +993,15 @@ version(/+$DIDE_REGION+/all) {
 		{
 			auto 試(A...)(A args) { auto arr = appender!(ubyte[]); serialize(arr, args); return arr[].hexDump; } 
 			auto 試A(A...)(A args) { auto arr = appender!(ubyte[]); serialize(arr, Association(args)); return arr[].hexDump; } 
-			((0x84E8EB4AA1C7).檢 (試("a"w))),((0x850BEB4AA1C7).檢 (試("abcá"))),((0x8531EB4AA1C7).檢 (試("Hello 🌍!\0"w.replicate(2)))),
-			((0x8572EB4AA1C7).檢 (試(false))),((0x8596EB4AA1C7).檢 (試(true))),((0x85B9EB4AA1C7).檢 (試(Null()))),
-			((0x85E3EB4AA1C7).檢 (試(42))),((0x8604EB4AA1C7).檢 (試(7848))),((0x8627EB4AA1C7).檢 (試(437928932))),((0x864FEB4AA1C7).檢 (試(437928932437928932))),
-			((0x8685EB4AA1C7).檢 (試(-42))),((0x86A7EB4AA1C7).檢 (試(-7848))),((0x86CBEB4AA1C7).檢 (試(-437928932))),((0x86F4EB4AA1C7).檢 (試(-437928932437928932))),
-			((0x872BEB4AA1C7).檢 (試(1.5))),((0x874DEB4AA1C7).檢 (試(1.51))),((0x8770EB4AA1C7).檢 (試(1.51f))),
-			((0x8799EB4AA1C7).檢 (試(now))),((0x87BBEB4AA1C7).檢 (試(now.date))),
-			((0x87E7EB4AA1C7).檢 (試(vec2(1, 2)))),((0x8810EB4AA1C7).檢 (試((RGB(54,60,175))))),((0x883FEB4AA1C7).檢 (試(ivec4(1, 2, 3, 4)))),((0x886FEB4AA1C7).檢 (試(dvec2((sqrt(π)), ((π)^^(2)))))),
-			((0x88B1EB4AA1C7).檢 (試A(1, 2, 3))),((0x88D8EB4AA1C7).檢 (試A(4, 256, 6))),((0x8901EB4AA1C7).檢 (試A(7, 8, 65536))),
-			((0x8931EB4AA1C7).檢 (試A(1, 2, 3))),((0x8958EB4AA1C7).檢 (試A(4, 5, 6))),((0x897FEB4AA1C7).檢 (試A(7, 8, 9))); 
+			((0x8548EB4AA1C7).檢 (試("a"w))),((0x856BEB4AA1C7).檢 (試("abcá"))),((0x8591EB4AA1C7).檢 (試("Hello 🌍!\0"w.replicate(2)))),
+			((0x85D2EB4AA1C7).檢 (試(false))),((0x85F6EB4AA1C7).檢 (試(true))),((0x8619EB4AA1C7).檢 (試(Null()))),
+			((0x8643EB4AA1C7).檢 (試(42))),((0x8664EB4AA1C7).檢 (試(7848))),((0x8687EB4AA1C7).檢 (試(437928932))),((0x86AFEB4AA1C7).檢 (試(437928932437928932))),
+			((0x86E5EB4AA1C7).檢 (試(-42))),((0x8707EB4AA1C7).檢 (試(-7848))),((0x872BEB4AA1C7).檢 (試(-437928932))),((0x8754EB4AA1C7).檢 (試(-437928932437928932))),
+			((0x878BEB4AA1C7).檢 (試(1.5))),((0x87ADEB4AA1C7).檢 (試(1.51))),((0x87D0EB4AA1C7).檢 (試(1.51f))),
+			((0x87F9EB4AA1C7).檢 (試(now))),((0x881BEB4AA1C7).檢 (試(now.date))),
+			((0x8847EB4AA1C7).檢 (試(vec2(1, 2)))),((0x8870EB4AA1C7).檢 (試((RGB(54,60,175))))),((0x889FEB4AA1C7).檢 (試(ivec4(1, 2, 3, 4)))),((0x88CFEB4AA1C7).檢 (試(dvec2((sqrt(π)), ((π)^^(2)))))),
+			((0x8911EB4AA1C7).檢 (試A(1, 2, 3))),((0x8938EB4AA1C7).檢 (試A(4, 256, 6))),((0x8961EB4AA1C7).檢 (試A(7, 8, 65536))),
+			((0x8991EB4AA1C7).檢 (試A(1, 2, 3))),((0x89B8EB4AA1C7).檢 (試A(4, 5, 6))),((0x89DFEB4AA1C7).檢 (試A(7, 8, 9))); 
 		}
 	} 
 	
@@ -1158,7 +1162,7 @@ Mary Davis  customer of  Amazon
 			auto am = new AMDBTest; 
 			am.schema(schemaSrc); 
 			am.data(dataSrc); 
-			((0x992BEB4AA1C7).檢 (am.dump)); 
+			((0x998BEB4AA1C7).檢 (am.dump)); 
 		}
 	} 
 }
@@ -1472,7 +1476,7 @@ version(/+$DIDE_REGION+/all) {
 					associations_by_TVS_impl; 
 				
 				uint[Idx] entityCount_by_ETypeIdx;  //Todo: make counters for total EType population with inheritance
-			} 
+			} 
 			
 			version(/+$DIDE_REGION is* functions+/all)
 			{
@@ -1759,6 +1763,23 @@ version(/+$DIDE_REGION+/all) {
 					indices.associations_by_TVS_impl.insertInPlace(tvsPos, assocIdx); 
 				} 
 				
+				
+				void verifyAssocIndices()
+				{
+					void verifySorted(string name, Idx[] arr, bool delegate(Idx, Idx) less)
+					{
+						foreach(i; 0 .. arr.length-1)
+						enforce(
+							less(arr[i], arr[i+1]),
+							i"FATAL: $(name) unsorted at $(i) $(arr)".text
+						); 
+					} 
+					
+					verifySorted("SVT", indices.associations_by_SVT_impl, &assocLessThan_SVT); 
+					verifySorted("TVS", indices.associations_by_TVS_impl, &assocLessThan_TVS); 
+					LOG("Assoc Index verification \33\12SUCCESS\33\7"); 
+				} 
+				
 				void updateAssociationTarget(
 					in Idx assocIdx, in Idx sourceIdx, in Idx verbIdx,
 					in Idx oldTargetIdx, in Idx newTargetIdx
@@ -1785,12 +1806,31 @@ version(/+$DIDE_REGION+/all) {
 					// ---------- 3. Physically move it in both arrays ----------
 					void relocate(ref Idx[] arr, size_t oldPos, size_t newPos)
 					{
+						assert(mixin(界1(q{0},q{oldPos},q{arr.length}))); 
+						assert(mixin(界3(q{0},q{newPos},q{arr.length}))); 
+						
+						/+
+							261208: Bug fixed: INVALID INSTRUCTION exception
+								/+
+								Code: //bacward movement (this was the one that failed):
+								arr[oldPos .. newPos-1] = arr[oldPos+1 .. newPos]; 
+								//forward movement (requires a foreach_reverse):
+								arr[newPos+1 .. oldPos+1] = arr[newPos .. oldPos]; 
+							+/
+								So it seems: arr[a..b] = arr[c..d] — it is NOT overlap-safe
+						+/
+						
+						/+
+							Opt: Optimize the index shifting operationt with SSE, 
+								because the size is known in CompTime: Idx.sizeof.
+						+/
+						
 						if(newPos > oldPos + 1)
 						{
 							// shift the gap [oldPos+1 .. newPos) one slot to the left,
 							// then drop the element at newPos-1
 							auto tmp = arr[oldPos]; 
-							arr[oldPos .. newPos-1] = arr[oldPos+1 .. newPos]; 
+							foreach(i; oldPos .. newPos-1) arr[i] = arr[i+1]; 
 							arr[newPos-1] = tmp; 
 						}
 						else if(newPos < oldPos)
@@ -1798,7 +1838,7 @@ version(/+$DIDE_REGION+/all) {
 							// shift the gap [newPos .. oldPos) one slot to the right,
 							// then drop the element at newPos
 							auto tmp = arr[oldPos]; 
-							arr[newPos+1 .. oldPos+1] = arr[newPos .. oldPos]; 
+							foreach_reverse(i; newPos+1 .. oldPos+1) arr[i] = arr[i-1]; 
 							arr[newPos] = tmp; 
 						}
 						// else: already in place — do nothing
@@ -1810,6 +1850,8 @@ version(/+$DIDE_REGION+/all) {
 					// ---------- 4. Now commit the change to the stream ----------
 					SER.modifyAssocTarget(stream.stream, assocIdx, newTargetIdx)
 					.enforce(i"modifyAssocTarget($(assocIdx), $(newTargetIdx)) returned with null.".text); 
+					
+					verifyAssocIndices; 
 				} 
 				
 				
