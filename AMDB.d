@@ -1312,7 +1312,7 @@ version(/+$DIDE_REGION+/all) {
 					Decimal, Money,
 					DateTime, Date, Time,
 					Blob, Bitmap, Audio, Video,
-					DAG //Directed Acyclic Graph: A compact representation of hierarchic data.
+					Graph //Directed Graph: A compact representation of hierarchic data.
 				} 
 				
 				static immutable 	sysTypeNames = EnumMemberNames!SysType,
