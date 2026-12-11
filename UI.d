@@ -6252,6 +6252,7 @@ version(/+$DIDE_REGION+/all)
 				vScrollState 	= ScrollState.auto_,
 				hScrollState 	= ScrollState.auto_,
 				clipSubCells 	= true; 
+				
 				if(rowsUpdated<changed) makeRows; 
 				if(onSetup) onSetup(); 
 				
@@ -8974,7 +8975,7 @@ struct im
 							imStorage!string(combine(Id.init, "a macska rúgja meg!😠"), life: 200) = "Hello World".replicate(10000); 
 							imStorage!string(combine(Id.init, "a manóba!😬")) = "Hello World".replicate(100000); 
 						}
-						((0x3E9D6EB16D5C4).檢 (ImStorageManager.stats)); 
+						((0x3E9DCEB16D5C4).檢 (ImStorageManager.stats)); 
 					}
 				}
 				

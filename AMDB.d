@@ -1,8 +1,4 @@
-module het.amdb; 
-
-import het; 
-
-
+module het.amdb;  import het.ui; 
 version(/+$DIDE_REGION+/all) {
 	alias Association = AMDB.Association /+Todo: Remove this backlink somehow+/; 
 	struct SER
@@ -696,7 +692,7 @@ version(/+$DIDE_REGION+/all) {
 				
 				if(type!=Type.unknown)
 				appendToken(type, sourceText[st..en]); 
-			} 
+			} 
 			
 			void appendWords(string s)
 			{
@@ -873,7 +869,7 @@ version(/+$DIDE_REGION+/all) {
 			}
 			return (Nullable!(string[N])).init; 
 		} 
-		
+		
 		string[2] split_SourceVerb(string words)
 		{
 			foreach(const verb; sysVerbs)
@@ -1003,15 +999,15 @@ version(/+$DIDE_REGION+/all) {
 		{
 			auto 試(A...)(A args) { auto arr = appender!(ubyte[]); serialize(arr, args); return arr[].hexDump; } 
 			auto 試A(A...)(A args) { auto arr = appender!(ubyte[]); serialize(arr, Association(args)); return arr[].hexDump; } 
-			((0x8662EB4AA1C7).檢 (試("a"w))),((0x8685EB4AA1C7).檢 (試("abcá"))),((0x86ABEB4AA1C7).檢 (試("Hello 🌍!\0"w.replicate(2)))),
-			((0x86ECEB4AA1C7).檢 (試(false))),((0x8710EB4AA1C7).檢 (試(true))),((0x8733EB4AA1C7).檢 (試(Null()))),
-			((0x875DEB4AA1C7).檢 (試(42))),((0x877EEB4AA1C7).檢 (試(7848))),((0x87A1EB4AA1C7).檢 (試(437928932))),((0x87C9EB4AA1C7).檢 (試(437928932437928932))),
-			((0x87FFEB4AA1C7).檢 (試(-42))),((0x8821EB4AA1C7).檢 (試(-7848))),((0x8845EB4AA1C7).檢 (試(-437928932))),((0x886EEB4AA1C7).檢 (試(-437928932437928932))),
-			((0x88A5EB4AA1C7).檢 (試(1.5))),((0x88C7EB4AA1C7).檢 (試(1.51))),((0x88EAEB4AA1C7).檢 (試(1.51f))),
-			((0x8913EB4AA1C7).檢 (試(now))),((0x8935EB4AA1C7).檢 (試(now.date))),
-			((0x8961EB4AA1C7).檢 (試(vec2(1, 2)))),((0x898AEB4AA1C7).檢 (試((RGB(54,60,175))))),((0x89B9EB4AA1C7).檢 (試(ivec4(1, 2, 3, 4)))),((0x89E9EB4AA1C7).檢 (試(dvec2((sqrt(π)), ((π)^^(2)))))),
-			((0x8A2BEB4AA1C7).檢 (試A(1, 2, 3))),((0x8A52EB4AA1C7).檢 (試A(4, 256, 6))),((0x8A7BEB4AA1C7).檢 (試A(7, 8, 65536))),
-			((0x8AABEB4AA1C7).檢 (試A(1, 2, 3))),((0x8AD2EB4AA1C7).檢 (試A(4, 5, 6))),((0x8AF9EB4AA1C7).檢 (試A(7, 8, 9))); 
+			((0x865FEB4AA1C7).檢 (試("a"w))),((0x8682EB4AA1C7).檢 (試("abcá"))),((0x86A8EB4AA1C7).檢 (試("Hello 🌍!\0"w.replicate(2)))),
+			((0x86E9EB4AA1C7).檢 (試(false))),((0x870DEB4AA1C7).檢 (試(true))),((0x8730EB4AA1C7).檢 (試(Null()))),
+			((0x875AEB4AA1C7).檢 (試(42))),((0x877BEB4AA1C7).檢 (試(7848))),((0x879EEB4AA1C7).檢 (試(437928932))),((0x87C6EB4AA1C7).檢 (試(437928932437928932))),
+			((0x87FCEB4AA1C7).檢 (試(-42))),((0x881EEB4AA1C7).檢 (試(-7848))),((0x8842EB4AA1C7).檢 (試(-437928932))),((0x886BEB4AA1C7).檢 (試(-437928932437928932))),
+			((0x88A2EB4AA1C7).檢 (試(1.5))),((0x88C4EB4AA1C7).檢 (試(1.51))),((0x88E7EB4AA1C7).檢 (試(1.51f))),
+			((0x8910EB4AA1C7).檢 (試(now))),((0x8932EB4AA1C7).檢 (試(now.date))),
+			((0x895EEB4AA1C7).檢 (試(vec2(1, 2)))),((0x8987EB4AA1C7).檢 (試((RGB(54,60,175))))),((0x89B6EB4AA1C7).檢 (試(ivec4(1, 2, 3, 4)))),((0x89E6EB4AA1C7).檢 (試(dvec2((sqrt(π)), ((π)^^(2)))))),
+			((0x8A28EB4AA1C7).檢 (試A(1, 2, 3))),((0x8A4FEB4AA1C7).檢 (試A(4, 256, 6))),((0x8A78EB4AA1C7).檢 (試A(7, 8, 65536))),
+			((0x8AA8EB4AA1C7).檢 (試A(1, 2, 3))),((0x8ACFEB4AA1C7).檢 (試A(4, 5, 6))),((0x8AF6EB4AA1C7).檢 (試A(7, 8, 9))); 
 		}
 	} 
 	
@@ -1172,7 +1168,7 @@ Mary Davis  customer of  Amazon
 			auto am = new AMDBTest; 
 			am.schema(schemaSrc); 
 			am.data(dataSrc); 
-			((0x9AA5EB4AA1C7).檢 (am.dump)); 
+			((0x9AA2EB4AA1C7).檢 (am.dump)); 
 		}
 	} 
 }
@@ -2661,5 +2657,285 @@ version(/+$DIDE_REGION+/all) {
 				} 
 			} 
 		}
+	} 
+}
+version(/+$DIDE_REGION+/all) {
+	struct AMDBNode
+	{
+		enum showETypeInEntity 	= (常!(bool)(0)),
+		showEntitiesInEType	= (常!(bool)(1)), /+Todo: implement this with a custom node!+/
+		showTargetEntityInAssociation 	= (常!(bool)(1)); 
+		
+		AMDB.Explorer assoc; //contains `db` and `idx`
+		
+		auto db()
+		=> assoc.db; auto idx()
+		=> assoc.idx; 
+		string name()
+		=> assoc.sourceOrThis.text; string verb()
+		=> assoc.verb.text; string typeName()
+		=> assoc.target.sourceOrThis.text; 
+		
+		enum Type:ubyte {Unknown, Root, AType, EType, DType, InverseVerb, Entity, Attribute, Raw} 
+		Type type; 
+		void detectType()
+		{
+			if(type) return; 
+			mixin(mixin(求map(q{r},q{TBL.rows},q{iq{if($(r[1])) type = Type.$(r[0]); }.text})).join(q{ else })); 
+		} 
+		
+		Type getType() { if(!type) detectType; return type; } 
+		
+		static foreach(name; TBL.rows.map!"a[0]")
+		mixin(iq{bool is$(name)() => getType==Type.$(name); }.text); 
+		
+		bool isATypeGraph()
+		{
+			const d = db.get(AMDB.SysType.Graph); 
+			return d && assoc.verb.target.idx==d; 
+		} 
+		
+		enum Role { none, root, relevant, source, verb, target }; 
+		Role role; 
+		
+		@property bool isRelevant() const
+		=> role==Role.relevant; 
+		
+		bool opened; 
+		AMDBNode[] subNodes; 
+		
+		void close()
+		{
+			opened = false; 
+			subNodes = []; 
+		} 	 void toggle()
+		{
+			if(opened)	close; 
+			else	open; 
+		} 	
+		
+		@property bool canOpen()
+		{
+			switch(getType)
+			{
+				mixin(mixin(求map(q{r},q{TBL.rows},q{iq{case Type.$(r[0]): return $(r[2]); }.text})).join); 
+				default: return false; 
+			}
+		} 
+		
+		static auto sortedNodes(alias sortBy, R)(R input)
+		=> input	.array/+Opt: This allocates the db too! Uses 4x more memory+/
+			.sort!((a, b)=>(sortBy(a) < sortBy(b)))
+			.map!((a)=>(AMDBNode(a)))/+Opt: This uses even more, but it's the final form.+/
+			.array; 
+		static auto sortByIdx(R)(R input) => sortedNodes!((a)=>(a.source.idx))(input); 
+		static auto sortByText(R)(R input) => sortedNodes!((a)=>(a.sourceOrThis.text))(input); 
+		
+		void open()
+		{
+			if(/+canOpen && +/opened.chkSet)
+			{
+				
+				void addRawAssociationNodes(AMDB.Explorer assoc)
+				{
+					if(assoc.isAssociation)
+					{
+						subNodes ~= AMDBNode(assoc.source, role: Role.source); 
+						if(assoc.verb.isAssociation)
+						subNodes ~= AMDBNode(assoc.verb, role: Role.verb); 
+						subNodes ~= AMDBNode(assoc.target, role: Role.target); 
+					}
+				} 
+				
+				switch(getType)
+				{
+					mixin(mixin(求map(q{r},q{TBL.rows},q{iq{case Type.$(r[0]): {$(r[3])}break; }.text})).join); 
+					default: 
+				}
+			}
+		} 
+		
+		
+		void UI(void delegate() onEntitiesClicked=null)
+		{
+			with(im)
+			{
+				/+Todo: Remove all `c:\dl` links, use enums instead of strings to select icons.+/
+				
+				void Icon(string name, int hue)
+				{ Img(File(i`c:\dl\red_$(name).png?shiftHUE=$(hue)`.text)); Spacer(fh/4); } 
+				
+				
+				void RoleIcon(string name/+"assoc" or "item"+/)
+				{
+					switch(role)
+					{
+						case Role.source: 	Img(File(i`c:\dl\icon_source_$(name)_capsule.webp`.text)); 	break; 
+						case Role.verb: 	Img(File(i`c:\dl\icon_verb_$(name)_capsule.webp`.text)); 	break; 
+						case Role.target: 	Img(File(i`c:\dl\icon_target_$(name)_capsule.webp`.text)); 	break; 
+						default: 	Img(File(i`c:\dl\icon_$(name).webp`.text)); 
+					}
+					Spacer(fh/4); 
+				} 
+				
+				void UI_Raw(AMDB.Explorer assoc)
+				{
+					if(assoc.isAssociation)
+					{
+						if(assoc.verb.isAssociation)
+						{ RoleIcon("assoc"); Text(clGray, assoc.verb.text); }
+						else
+						{ RoleIcon("assoc"); Text(assoc.verb.text); }
+					}
+					else
+					{ RoleIcon("item"); Text(assoc.text); }
+				} 
+				
+				switch(role)
+				{
+					case Role.relevant: 	Text("👉"); 	break; 
+					
+					case Role.source: .. case Role.target: 
+						if(getType!=Type.Raw) { RoleIcon(((assoc.isAssociation)?("assoc"):("item"))); }break; 
+					default: 
+				}
+				
+				switch(getType)
+				{
+					mixin(mixin(求map(q{r},q{TBL.rows},q{iq{case Type.$(r[0]): {$(r[4])}break; }.text})).join); 
+					default: 
+				}
+			}
+		} 
+		
+		enum TBL = 
+		(表([
+			[q{/+Note: Type+/},q{/+Note: Condition+/},q{/+Note: CanOpen+/},q{/+Note: Open+/},q{/+Note: UI+/}],
+			[q{Root},q{role==mixin(舉!((Role),q{root}))},q{db.hasAnyTypes},q{
+				subNodes 	= sortByText(db.exploreDTypes.filter!((a)=>(!a.target.isAssociation)))
+					~ sortByIdx(db.exploreETypes.filter!((a)=>(!a.target.isAssociation))); 
+			},q{Icon(`brick`, -60); Text("Types"); }],
+			[q{AType},q{assoc.isAType},q{
+				db.exploreATypes.filter!((a)=>(a.source.idx==this.idx)).any ||
+				assoc.relevantEType
+			},q{
+				subNodes = sortByIdx(db.exploreATypes.filter!((a)=>(a.source.idx==this.idx))); 
+				if(auto a = assoc.relevantEType) subNodes ~= AMDBNode(a, role: Role.relevant); 
+			},q{
+				if(assoc.isATypeCompositeKey)
+				{
+					Text("🔑"); 
+					Icon(`right_down_arrow`, assoc.target.target.isDType ? -120 : -60); 
+					Text(assoc.verb.text, ", ", assoc.target.target.sourceOrThis.text); 
+				}
+				else
+				{
+					Icon(`right_down_arrow`, assoc.target.isDType ? -120 : -60); 
+					Text(assoc.verb.text, ", ", assoc.target.sourceOrThis.text); 
+				}
+			}],
+			[q{EType},q{assoc.isEType},q{
+				db.exploreATypes.filter!((a)=>(a.source.idx==this.idx)).any ||
+				db.exploreETypes.filter!((a)=>(a.target.idx==this.idx)).any ||
+				assoc.hasInverseVerbs
+				/+
+					Todo: Must optimize all these searches 
+					and make it clearer/centralized.
+				+/
+			},q{
+				subNodes 	= sortByIdx(db.exploreATypes.filter!((a)=>(a.source.idx==this.idx)))
+					~ sortByIdx(db.exploreETypes.filter!((a)=>(a.target.idx==this.idx))); 
+				if(auto inverseVerbIndices = db.getInverseVerbATypes_of_EType(this.idx))
+				subNodes ~= (*inverseVerbIndices).map!((a)=>(AMDBNode(db.explore(a)))).array; 
+			},q{
+				Icon(`brick`, -60); Text(name); Spacer(fh/4); 
+				if(Btn(i" $(db.getEntityCount_of_EType(idx, true)) ".text))
+				{ if(onEntitiesClicked !is null) onEntitiesClicked(); }
+			}],
+			[q{DType},q{assoc.isDType},q{db.exploreDTypes.filter!((a)=>(a.target.idx==this.idx)).any},q{subNodes 	= sortByIdx(db.exploreDTypes.filter!((a)=>(a.target.idx==this.idx))); },q{Icon(`brick`, -120); Text(name); }],
+			[q{InverseVerb},q{assoc.isInverseVerb},q{true},q{subNodes = [AMDBNode(assoc.source.source)]; },q{
+				Icon(`left_up_arrow`, -60); 
+				Text(assoc.target.text, ", ", assoc.source.source.source.text); 
+			}],
+			[q{Entity},q{assoc.isEntity},q{
+				showETypeInEntity 
+				|| !db.findAssociationsBySource(idx).empty
+			},q{
+				subNodes = 	sortByIdx(db.findAssociationsBySource(idx).map!((idx)=>(db.explore(idx))))
+					~((showETypeInEntity)?([AMDBNode(assoc.target, role: Role.relevant)]):([])); 
+			},q{
+				Icon(`brick`, 60); Text(assoc.source); 
+				/+if(Btn("Dump")) { clipboard.text = assoc.dump; beep; }+/
+			}],
+			[q{Attribute},q{assoc.isAttribute},q{
+				!db.findAssociationsBySource(idx).empty
+				|| (
+					isATypeGraph 
+					&& assoc.target.isAssociation
+				)
+				|| (
+					showTargetEntityInAssociation
+					&& assoc.target.isEntity
+				)
+			},q{
+				subNodes = sortByIdx(db.findAssociationsBySource(idx).map!((idx)=>(db.explore(idx)))); 
+				if(
+					isATypeGraph
+					&& assoc.target.isAssociation
+				) { addRawAssociationNodes(assoc.target); }
+				if(
+					showTargetEntityInAssociation
+					&& assoc.target.isEntity
+				) subNodes ~= AMDBNode(assoc.target, role: Role.relevant); 
+				
+				/+Todo: Do inverse attributes too!+/
+				//Todo: Handle single/multiple cardinality too with custom attribute list nodes
+				//Todo: Research way of storage for ordered, unordered and sorted sequences!
+			},q{
+				Icon(`right_down_arrow`, 30); 
+				Text(assoc.verb.verb, ", "); 
+				if(isATypeGraph)	{ UI_Raw(assoc.target); }
+				else	{ Text(assoc.target.sourceOrThis); }
+				/+if(Btn("Dump")) { clipboard.text = assoc.dump; beep; }+/
+			}],
+			[q{Raw},q{
+				true
+				/+
+					must be
+					true!
+				+/
+			},q{assoc.isAssociation},q{subNodes = []; addRawAssociationNodes(assoc); },q{UI_Raw(assoc); }],
+		])); 
+	} 
+	
+	class AMDBTreeView : VirtualTreeView!AMDBNode
+	{} 
+	
+	class AMDBSchemaTreeView : AMDBTreeView
+	{
+		this(AMDB db)
+		{
+			AMDBNode rootNode; rootNode.assoc.db = db; rootNode.opened = true; 
+			auto rootEType = db.explore(db.get("Entity")); 
+			rootNode.subNodes = 	AMDBNode.sortByText(db.exploreDTypes.filter!((a)=>(!a.target.isAssociation)))
+				~((rootEType)?([AMDBNode(rootEType)]):([])); 
+			
+			showBullet = true, showRoot = false; 
+			root = rootNode; 
+			
+			if(rootEType) root.subNodes.back.open; 
+		} 
+	} 
+	
+	class AMDBDataTreeView : AMDBTreeView
+	{
+		this(R)(AMDB db, R indices)
+		{
+			AMDBNode rootNode; rootNode.assoc.db = db; rootNode.opened = true; 
+			rootNode.subNodes = indices.map!((idx)=>(AMDBNode(db.explore(idx)))).array; 
+			
+			showBullet = true, showRoot = false; 
+			root = rootNode; 
+		} 
 	} 
 }
