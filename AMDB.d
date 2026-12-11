@@ -41,7 +41,7 @@ version(/+$DIDE_REGION+/all) {
 			TypeDefs = TypeMatrix.rows.map!"a[1..$]".join.array; 
 			mixin(iq{alias Types = AliasSeq!($(TypeDefs.map!"a==`` ? `void` : a".join(','))); }.text); static assert(Types.length==0x100); 
 			template TypeCode(T) { enum code = staticIndexOf!(Unqual!T, Types); static assert(code>=0, "Can't find type in TypeMatrix: "~T.stringof); enum TypeCode = (cast(ubyte)(code)); } 
-		}
+		}
 		version(/+$DIDE_REGION Serialization+/all)
 		{
 			enum OptimizeSerialization = (常!(bool)(1)); 
@@ -828,35 +828,45 @@ version(/+$DIDE_REGION+/all) {
 			return (Nullable!(string[N])).init; 
 		} 
 		
+		static auto indexOfTabOrDoubleSpace(string s, sizediff_t i0=0)
+		{
+			static struct Res { sizediff_t st, en; }; 
+			foreach(i; i0..s.length)
+			{
+				if(s[i]=='\t') return Res(i, i+1); 
+				if(s[i]==' ' && s.get(i+1)==' ')
+				{
+					sizediff_t en = i+2; while(s.get(en)==' ') en++; 
+					return Res(i, en); 
+				}
+			}
+			return Res(-1, -1); 
+		} 
+		
 		static splitDoubleSpace(int N)(string s)
 		if(N.among(2, 3))
 		{
-			const st0 = s.indexOf("  "); 
-			if(st0>0)
+			const s0 = indexOfTabOrDoubleSpace(s); 
+			if(s0.st>0 && s0.en < s.length)
 			{
-				auto en0 = st0 + 2; while(s.get(en0)==' ') en0++; 
-				if(en0 < s.length)
+				const s1 = indexOfTabOrDoubleSpace(s, s0.en); 
+				static if(N==2)
 				{
-					const st1 = s.indexOf("  ", en0); 
-					static if(N==2)
-					{
-						if(st1<0) {
-							string[N] res = [s[0..st0], s[en0..$]]; 
-							if(res[0].length && res[1].length)
-							return nullable(res); 
-						}
+					if(s1.st<0) {
+						string[N] res = [s[0..s0.st], s[s0.en..$]]; 
+						if(res[0].length && res[1].length)
+						return nullable(res); 
 					}
-					else static if(N==3)
+				}
+				else static if(N==3)
+				{
+					if(s1.st>0 && s1.en < s.length)
 					{
-						auto en1 = st1 + 2; while(s.get(en1)==' ') en1++; 
-						if(en1 < s.length)
-						{
-							const st2 = s.indexOf("  ", en1); 
-							if(st2<0) {
-								string[N] res = [s[0..st0], s[en0..st1], s[en1..$]]; 
-								if(res[0].length && res[1].length && res[2].length)
-								return nullable(res); 
-							}
+						const s2 = indexOfTabOrDoubleSpace(s, s1.en); 
+						if(s2.st<0) {
+							string[N] res = [s[0..s0.st], s[s0.en..s1.st], s[s1.en..$]]; 
+							if(res[0].length && res[1].length && res[2].length)
+							return nullable(res); 
 						}
 					}
 				}
@@ -993,15 +1003,15 @@ version(/+$DIDE_REGION+/all) {
 		{
 			auto 試(A...)(A args) { auto arr = appender!(ubyte[]); serialize(arr, args); return arr[].hexDump; } 
 			auto 試A(A...)(A args) { auto arr = appender!(ubyte[]); serialize(arr, Association(args)); return arr[].hexDump; } 
-			((0x8548EB4AA1C7).檢 (試("a"w))),((0x856BEB4AA1C7).檢 (試("abcá"))),((0x8591EB4AA1C7).檢 (試("Hello 🌍!\0"w.replicate(2)))),
-			((0x85D2EB4AA1C7).檢 (試(false))),((0x85F6EB4AA1C7).檢 (試(true))),((0x8619EB4AA1C7).檢 (試(Null()))),
-			((0x8643EB4AA1C7).檢 (試(42))),((0x8664EB4AA1C7).檢 (試(7848))),((0x8687EB4AA1C7).檢 (試(437928932))),((0x86AFEB4AA1C7).檢 (試(437928932437928932))),
-			((0x86E5EB4AA1C7).檢 (試(-42))),((0x8707EB4AA1C7).檢 (試(-7848))),((0x872BEB4AA1C7).檢 (試(-437928932))),((0x8754EB4AA1C7).檢 (試(-437928932437928932))),
-			((0x878BEB4AA1C7).檢 (試(1.5))),((0x87ADEB4AA1C7).檢 (試(1.51))),((0x87D0EB4AA1C7).檢 (試(1.51f))),
-			((0x87F9EB4AA1C7).檢 (試(now))),((0x881BEB4AA1C7).檢 (試(now.date))),
-			((0x8847EB4AA1C7).檢 (試(vec2(1, 2)))),((0x8870EB4AA1C7).檢 (試((RGB(54,60,175))))),((0x889FEB4AA1C7).檢 (試(ivec4(1, 2, 3, 4)))),((0x88CFEB4AA1C7).檢 (試(dvec2((sqrt(π)), ((π)^^(2)))))),
-			((0x8911EB4AA1C7).檢 (試A(1, 2, 3))),((0x8938EB4AA1C7).檢 (試A(4, 256, 6))),((0x8961EB4AA1C7).檢 (試A(7, 8, 65536))),
-			((0x8991EB4AA1C7).檢 (試A(1, 2, 3))),((0x89B8EB4AA1C7).檢 (試A(4, 5, 6))),((0x89DFEB4AA1C7).檢 (試A(7, 8, 9))); 
+			((0x8662EB4AA1C7).檢 (試("a"w))),((0x8685EB4AA1C7).檢 (試("abcá"))),((0x86ABEB4AA1C7).檢 (試("Hello 🌍!\0"w.replicate(2)))),
+			((0x86ECEB4AA1C7).檢 (試(false))),((0x8710EB4AA1C7).檢 (試(true))),((0x8733EB4AA1C7).檢 (試(Null()))),
+			((0x875DEB4AA1C7).檢 (試(42))),((0x877EEB4AA1C7).檢 (試(7848))),((0x87A1EB4AA1C7).檢 (試(437928932))),((0x87C9EB4AA1C7).檢 (試(437928932437928932))),
+			((0x87FFEB4AA1C7).檢 (試(-42))),((0x8821EB4AA1C7).檢 (試(-7848))),((0x8845EB4AA1C7).檢 (試(-437928932))),((0x886EEB4AA1C7).檢 (試(-437928932437928932))),
+			((0x88A5EB4AA1C7).檢 (試(1.5))),((0x88C7EB4AA1C7).檢 (試(1.51))),((0x88EAEB4AA1C7).檢 (試(1.51f))),
+			((0x8913EB4AA1C7).檢 (試(now))),((0x8935EB4AA1C7).檢 (試(now.date))),
+			((0x8961EB4AA1C7).檢 (試(vec2(1, 2)))),((0x898AEB4AA1C7).檢 (試((RGB(54,60,175))))),((0x89B9EB4AA1C7).檢 (試(ivec4(1, 2, 3, 4)))),((0x89E9EB4AA1C7).檢 (試(dvec2((sqrt(π)), ((π)^^(2)))))),
+			((0x8A2BEB4AA1C7).檢 (試A(1, 2, 3))),((0x8A52EB4AA1C7).檢 (試A(4, 256, 6))),((0x8A7BEB4AA1C7).檢 (試A(7, 8, 65536))),
+			((0x8AABEB4AA1C7).檢 (試A(1, 2, 3))),((0x8AD2EB4AA1C7).檢 (試A(4, 5, 6))),((0x8AF9EB4AA1C7).檢 (試A(7, 8, 9))); 
 		}
 	} 
 	
@@ -1162,7 +1172,7 @@ Mary Davis  customer of  Amazon
 			auto am = new AMDBTest; 
 			am.schema(schemaSrc); 
 			am.data(dataSrc); 
-			((0x998BEB4AA1C7).檢 (am.dump)); 
+			((0x9AA5EB4AA1C7).檢 (am.dump)); 
 		}
 	} 
 }
